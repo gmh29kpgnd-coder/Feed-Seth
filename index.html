@@ -1,0 +1,189 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Feed Seth!</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#183d4b;color:white;font-family:Arial,sans-serif;text-align:center;padding:15px}
+
+.game{max-width:430px;margin:auto;background:#10242d;padding:15px;border-radius:16px}
+
+.stage{height:350px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(#8ac5c5,#d7c6a0 75%,#79624b 75%)}
+
+.person{position:absolute;bottom:25px;left:50%;width:190px;height:285px;transform:translateX(-50%);transform-origin:bottom center;transition:transform .3s}
+
+.hair{position:absolute;top:0;left:42px;width:108px;height:66px;background:#75452e;border-radius:50%;z-index:4}
+
+.head{position:absolute;top:20px;left:52px;width:88px;height:94px;background:linear-gradient(110deg,#a96b50,#e2a17e,#b87859);border-radius:48%}
+
+.eye{position:absolute;top:40px;width:7px;height:8px;background:#33221c;border-radius:50%}
+
+.eye.a{left:23px}.eye.b{right:23px}
+
+.mouth{position:absolute;top:65px;left:37px;width:16px;height:7px;border-bottom:3px solid #713b36;border-radius:50%}
+
+.neck{position:absolute;top:101px;left:77px;width:40px;height:32px;background:#c88968}
+
+.body{position:absolute;top:119px;left:30px;width:130px;height:135px;border-radius:42%;background:radial-gradient(ellipse at 48% 35%,#e5ad89,#d99a76 55%,#b87859);border:2px solid #a96b50;overflow:hidden}
+
+.bellybutton{position:absolute;top:77px;left:60px;width:10px;height:7px;border-radius:50%;background:#85513e;border:1px solid #a96b50;box-shadow:inset 0 1px 2px #633b2d}
+
+.shirt{position:absolute;top:116px;left:26px;width:138px;height:116px;border-radius:35px 35px 15px 15px;background:repeating-linear-gradient(0deg,transparent 0 15px,#c8d5df 16px 19px,transparent 20px 31px),repeating-linear-gradient(90deg,#315b78 0 14px,#d5e0e6 15px 18px,#315b78 19px 31px);border:3px solid #243e51;z-index:3;transition:opacity .7s,transform .7s}
+
+.shirt:after{content:"";position:absolute;left:50%;height:100%;border-left:3px solid #dce5e9}
+
+.pants{position:absolute;top:235px;left:45px;width:105px;height:50px;background:#263f59;border-radius:8px}
+
+.legs{position:absolute;top:270px;left:48px;width:100px;height:15px;background:#263f59}
+
+.fallen{position:absolute;bottom:8px;left:50%;width:135px;height:16px;transform:translateX(-50%);background:#315b78;border-radius:8px;opacity:0;transition:opacity .5s}
+
+.buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+
+button{background:#26788a;color:white;border:1px solid #70b5c0;border-radius:10px;padding:12px 5px;font-weight:bold;font-size:15px}
+
+.bar{height:12px;background:#344b54;border-radius:20px;overflow:hidden;margin-top:6px}
+
+.fill{height:100%;width:0;background:#7ce4ed}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="game">
+
+<h1>FEED SETH!</h1>
+
+<p>Give Seth some cartoon snacks.</p>
+
+<div class="stage">
+
+<div class="person" id="person">
+
+<div class="hair"></div>
+
+<div class="head"><span class="eye a"></span><span class="eye b"></span><span class="mouth"></span></div>
+
+<div class="neck"></div>
+
+<div class="body"><div class="bellybutton"></div></div>
+
+<div class="shirt" id="shirt"></div>
+
+<div class="pants"></div>
+
+<div class="legs"></div>
+
+</div>
+
+<div class="fallen" id="fallen"></div>
+
+</div>
+
+<p>Snacks eaten: <b id="count">0</b></p>
+
+<div class="bar"><div class="fill" id="fill"></div></div>
+
+<p id="message">Seth is ready for a snack!</p>
+
+<div class="buttons">
+
+<button onclick="feed()">🍔 Burger</button>
+
+<button onclick="feed()">🍕 Pizza</button>
+
+<button onclick="feed()">🍩 Donut</button>
+
+<button onclick="feed()">🌮 Taco</button>
+
+<button onclick="feed()">🍟 Fries</button>
+
+<button onclick="feed()">🍰 Cake</button>
+
+<button onclick="feed(3)">🍽️ Big Meal</button>
+
+<button onclick="restart()">↻ Restart</button>
+
+</div>
+
+</div>
+
+<script>
+
+let count=0;
+
+const person=document.getElementById("person");
+
+const shirt=document.getElementById("shirt");
+
+const fallen=document.getElementById("fallen");
+
+function feed(n=1){
+
+count+=n;
+
+document.getElementById("count").textContent=count;
+
+document.getElementById("fill").style.width=Math.min(100,count*5)+"%";
+
+person.style.transform=`translateX(-50%) scale(${Math.min(1.65,1+count*.025)})`;
+
+if(count>=20){
+
+shirt.style.opacity="0";
+
+shirt.style.transform="translateY(145px) rotate(18deg)";
+
+fallen.style.opacity="1";
+
+}
+
+document.getElementById("message").textContent=
+
+count>=20?"The shirt has fallen off!":
+
+count>=10?"Seth is getting bigger!":
+
+"Yum! Seth enjoyed that snack!";
+
+}
+
+function restart(){
+
+count=0;
+
+person.style.transform="translateX(-50%) scale(1)";
+
+shirt.style.opacity="1";
+
+shirt.style.transform="none";
+
+fallen.style.opacity="0";
+
+document.getElementById("count").textContent="0";
+
+document.getElementById("fill").style.width="0%";
+
+document.getElementById("message").textContent="Seth is ready for a snack!";
+
+}
+
+</script>
+
+</body>
+
+</html>
